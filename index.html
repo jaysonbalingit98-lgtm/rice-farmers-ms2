@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rice Farmers Crisis in the Philippines - Infographic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: "🌾";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .header .author {
+            margin-top: 30px;
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 60px 40px;
+            border-bottom: 3px solid #ecf0f1;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* Issue Section */
+        .issue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .issue-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .issue-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .issue-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .issue-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-box .number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .timeline-content h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #667eea;
+        }
+
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .solution-header {
+            padding: 25px;
+            color: white;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .solution-card:nth-child(1) .solution-header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .solution-card:nth-child(2) .solution-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .solution-card:nth-child(3) .solution-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .solution-body {
+            padding: 25px;
+        }
+
+        .solution-body ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .solution-body li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .solution-body li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #11998e;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Evaluation Table */
+        .evaluation-table {
+            width: 100%;
+            margin-top: 40px;
+            border-collapse: collapse;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .evaluation-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .evaluation-table td {
+            padding: 20px;
+            border-bottom: 1px solid #ecf0f1;
+            background: white;
+        }
+
+        .evaluation-table tr:hover td {
+            background: #f8f9fa;
+        }
+
+        .rating {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .rating.high {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .rating.medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .rating.low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Recommendation Section */
+        .recommendation-box {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .recommendation-box h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .recommendation-box .content {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        /* SMART Goals */
+        .smart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .smart-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #667eea;
+        }
+
+        .smart-card .letter {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .smart-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        /* Indicators */
+        .indicators-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .indicator-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #11998e;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .indicator-item .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .indicator-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 40px 20px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 40px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🌾 Rice Farmers in Crisis</h1>
+            <div class="subtitle">The Impact of Rice Importation on Filipino Farmers</div>
+            <div class="author">Prepared by: Balingit, Jayson P. | 1st Term - 1st Year</div>
+        </div>
+
+        <!-- The Issue -->
+        <div class="section">
+            <h2 class="section-title">📊 Understanding the Issue</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 900px; margin: 0 auto 40px;">
+                In 2019, the Philippines enacted the <strong>Rice Tariffication Law (RA 11203)</strong>, 
+                which replaced import restrictions with tariffs. This allowed cheap imported rice to flood 
+                the market, creating a devastating crisis for local farmers.
+            </p>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="number">2.5M</div>
+                    <div class="label">Farming Families Affected</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">₱7-12</div>
+                    <div class="label">Current Palay Price/kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">₱12-15</div>
+                    <div class="label">Production Cost/kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">₱3-5</div>
+                    <div class="label">Loss per Kilogram</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Impact -->
+        <div class="section">
+            <h2 class="section-title">💥 Multi-Dimensional Impact</h2>
+            <div class="issue-grid">
+                <div class="issue-card">
+                    <div class="icon">💰</div>
+                    <h3>Economic Impact</h3>
+                    <p>Drastically reduced farmer incomes, increased rural poverty and debt, decline in agricultural GDP contribution</p>
+                </div>
+                <div class="issue-card">
+                    <div class="icon">👥</div>
+                    <h3>Social Impact</h3>
+                    <p>Rural-urban migration, mental health problems among farmers, youth leaving agriculture</p>
+                </div>
+                <div class="issue-card">
+                    <div class="icon">🎭</div>
+                    <h3>Cultural Impact</h3>
+                    <p>Loss of traditional farming practices, erosion of indigenous agricultural knowledge, weakening of rural communities</p>
+                </div>
+                <div class="issue-card">
+                    <div class="icon">⚖️</div>
+                    <h3>Political Impact</h3>
+                    <p>Farmer protests and demonstrations, pressure for policy reform, debates on food sovereignty vs. trade liberalization</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Root Causes -->
+        <div class="section">
+            <h2 class="section-title">🔍 Root Causes</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Trade Liberalization Policy</h3>
+                        <p>Sudden policy shift prioritizing cheaper rice for consumers without adequate farmer support systems</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Cheaper Imports</h3>
+                        <p>Influx from Vietnam and Thailand with mechanized farming and substantial government subsidies</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>High Production Costs</h3>
+                        <p>Small farm sizes (1-2 hectares), expensive inputs, poor irrigation infrastructure</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Weak Support Systems</h3>
+                        <p>Rice Competitiveness Enhancement Fund (RCEF) implementation has been slow and insufficient</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stakeholder Perspectives -->
+        <div class="section">
+            <h2 class="section-title">👥 Stakeholder Perspectives</h2>
+            <div class="issue-grid">
+                <div class="issue-card">
+                    <div class="icon">🌾</div>
+                    <h3>Progressive Farmers (FFF)</h3>
+                    <p><em>"Give us the tools to compete—technology, infrastructure, and fair prices—and we can succeed."</em></p>
+                </div>
+                <div class="issue-card">
+                    <div class="icon">✊</div>
+                    <h3>Militant Farmers (KMP)</h3>
+                    <p><em>"The Rice Tariffication Law is destroying Filipino farmers. Repeal it and return to import controls."</em></p>
+                </div>
+                <div class="issue-card">
+                    <div class="icon">📈</div>
+                    <h3>Government Economists (NEDA)</h3>
+                    <p><em>"Liberalization benefits consumers and the economy. Farmers need to modernize and adapt."</em></p>
+                </div>
+                <div class="issue-card">
+                    <div class="icon">🔬</div>
+                    <h3>Researchers (PhilRice, UPLB)</h3>
+                    <p><em>"We need data-driven solutions that help farmers transition while maintaining food security."</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solutions -->
+        <div class="section">
+            <h2 class="section-title">💡 Proposed Solutions</h2>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-header">Solution 1: Enhanced Farmer Support Program</div>
+                    <div class="solution-body">
+                        <ul>
+                            <li>Direct cash assistance (₱5,000-10,000/hectare)</li>
+                            <li>Subsidized farm machinery through cooperatives</li>
+                            <li>Infrastructure investment (irrigation, roads)</li>
+                            <li>Free high-quality seeds and training</li>
+                            <li>Reduced-cost fertilizers and inputs</li>
+                            <li>Crop insurance programs</li>
+                            <li>Direct market linkages</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header">Solution 2: Price Support System</div>
+                    <div class="solution-body">
+                        <ul>
+                            <li>Minimum farmgate price guarantees</li>
+                            <li>Government purchase at support prices</li>
+                            <li>Buffer stock creation for food security</li>
+                            <li>Strategic import regulation</li>
+                            <li>Contract farming arrangements</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header">Solution 3: Agricultural Modernization</div>
+                    <div class="solution-body">
+                        <ul>
+                            <li>Farm consolidation programs</li>
+                            <li>Heavy mechanization investment</li>
+                            <li>High-value crop diversification</li>
+                            <li>Organic and specialty rice markets</li>
+                            <li>Value-added product development</li>
+                            <li>Livelihood transition support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluation -->
+        <div class="section">
+            <h2 class="section-title">⚖️ Solution Evaluation</h2>
+            <table class="evaluation-table">
+                <thead>
+                    <tr>
+                        <th>Solution</th>
+                        <th>Effectiveness</th>
+                        <th>Feasibility</th>
+                        <th>Cost</th>
+                        <th>Sustainability</th>
+                        <th>Rank</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Enhanced Farmer Support</strong></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><span class="rating medium">Medium</span></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><strong>🥇 1st</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Price Support System</strong></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><span class="rating medium">Medium</span></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><span class="rating medium">Medium</span></td>
+                        <td><strong>🥈 2nd</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agricultural Modernization</strong></td>
+                        <td><span class="rating medium">Medium</span></td>
+                        <td><span class="rating low">Low</span></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><span class="rating high">High</span></td>
+                        <td><strong>🥉 3rd</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="section">
+            <h2 class="section-title">✅ Final Recommendation</h2>
+            <div class="recommendation-box">
+                <h3>🎯 Enhanced Farmer Support and Competitiveness Program</h3>
+                <div class="content">
+                    <p><strong>Primary Strategy:</strong> Strengthen and expand the Rice Competitiveness Enhancement Fund (RCEF)</p>
+                    <br>
+                    <p><strong>Key Components:</strong></p>
+                    <ul style="margin-top: 15px; padding-left: 20px;">
+                        <li>Increase funding from ₱10B to ₱30-50B annually</li>
+                        <li>Add direct income support (₱5,000-10,000/hectare/season)</li>
+                        <li>Improve implementation efficiency and expand coverage</li>
+                        <li>Provide comprehensive support: mechanization, infrastructure, technology, inputs, insurance, and market access</li>
+                    </ul>
+                    <br>
+                    <p><strong>Why This Solution?</strong></p>
+                    <ul style="margin-top: 15px; padding-left: 20px;">
+                        <li>✓ Addresses both immediate needs and long-term competitiveness</li>
+                        <li>✓ Sustainable funding through rice import tariffs</li>
+                        <li>✓ Builds on existing RCEF infrastructure</li>
+                        <li>✓ Politically and economically feasible</li>
+                        <li>✓ Proven models from Thailand and Vietnam</li>
+                        <li>✓ Comprehensive approach tackling multiple constraints</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMART Goals -->
+        <div class="section">
+            <h2 class="section-title">🎯 SMART Success Indicators</h2>
+            <div class="smart-grid">
+                <div class="smart-card">
+                    <div class="letter">S</div>
+                    <h4>Specific</h4>
+                    <p>Target 2.5M farming families with measurable support programs</p>
+                </div>
+                <div class="smart-card">
+                    <div class="letter">M</div>
+                    <h4>Measurable</h4>
+                    <p>Track income levels, production costs, yields, and farmer satisfaction</p>
+                </div>
+                <div class="smart-card">
+                    <div class="letter">A</div>
+                    <h4>Attainable</h4>
+                    <p>Funded by rice import tariffs (₱30-50B annually available)</p>
+                </div>
+                <div class="smart-card">
+                    <div class="letter">R</div>
+                    <h4>Relevant</h4>
+                    <p>Directly addresses farmer competitiveness and livelihood sustainability</p>
+                </div>
+                <div class="smart-card">
+                    <div class="letter">T</div>
+                    <h4>Time-based</h4>
+                    <p>3-5 year implementation with annual progress reviews</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Indicators -->
+        <div class="section">
+            <h2 class="section-title">📈 Key Performance Indicators</h2>
+            <div class="indicators-list">
+                <div class="indicator-item">
+                    <div class="icon">💵</div>
+                    <h4>Farmer Income</h4>
+                    <p>Increase average farmer income by 30-50% within 3 years</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">📉</div>
+                    <h4>Production Costs</h4>
+                    <p>Reduce production costs from ₱12-15/kg to ₱8-10/kg through efficiency gains</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">🌾</div>
+                    <h4>Rice Yield</h4>
+                    <p>Increase yield per hectare by 20-30% through better seeds and techniques</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">👨‍🌾</div>
+                    <h4>Program Reach</h4>
+                    <p>Reach 80% of rice farming families, especially in remote areas</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">😊</div>
+                    <h4>Farmer Satisfaction</h4>
+                    <p>Achieve 70%+ satisfaction rate through regular surveys</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">🏘️</div>
+                    <h4>Quality of Life</h4>
+                    <p>Improve education, health, and housing indicators in farming communities</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">🌍</div>
+                    <h4>Competitiveness</h4>
+                    <p>Enhance Philippine rice competitiveness in regional markets</p>
+                </div>
+                <div class="indicator-item">
+                    <div class="icon">📊</div>
+                    <h4>Poverty Reduction</h4>
+                    <p>Reduce rural poverty rates by 25% in rice-farming communities</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusion -->
+        <div class="section">
+            <h2 class="section-title">🎓 Conclusion</h2>
+            <div style="max-width: 900px; margin: 0 auto; font-size: 1.1em; line-height: 1.8;">
+                <p style="margin-bottom: 20px;">
+                    The Rice Tariffication Law has created a profound crisis for Filipino rice farmers, pushing 2.5 million 
+                    farming families into poverty. While the policy achieved its goal of lowering consumer prices, it failed 
+                    to provide adequate support for farmers to adapt and compete.
+                </p>
+                <p style="margin-bottom: 20px;">
+                    Our recommended <strong>Enhanced Farmer Support and Competitiveness Program</strong> offers a balanced 
+                    solution that addresses both immediate farmer needs and long-term competitiveness. By significantly 
+                    expanding RCEF funding to ₱30-50 billion annually (sustainably funded through rice import tariffs), 
+                    providing direct income support, and delivering comprehensive assistance in mechanization, infrastructure, 
+                    technology, and market access, we can help farmers survive the transition and thrive in the new market reality.
+                </p>
+                <p style="margin-bottom: 20px;">
+                    This approach recognizes that the Philippines can simultaneously achieve multiple important goals: 
+                    <strong>food security for the nation, affordable rice for consumers, and thriving farming communities</strong>.
+                    Success requires not just financial resources but also political will, efficient implementation, genuine 
+                    consultation with farmers, and a long-term vision that values agriculture as a foundation of Filipino 
+                    society and culture.
+                </p>
+                <p style="margin-bottom: 20px;">
+                    By investing in farmers today through comprehensive support, the Philippines can build a competitive, 
+                    sustainable, and equitable rice industry that serves the interests of farmers, consumers, and the nation 
+                    as a whole for generations to come.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Rice Farmers Crisis in the Philippines</strong></p>
+            <p>A Milestone 2 Synthesis Output and Solution Evaluation</p>
+            <p>Course: MO-SS033 | Prepared by: Balingit, Jayson P.</p>
+            <p>Mapua-Malayan Digital College | 1st Term - 1st Year</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">© 2024 | This presentation synthesizes research on globalization issues affecting Filipino rice farmers</p>
+        </div>
+    </div>
+</body>
